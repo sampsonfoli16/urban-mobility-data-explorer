@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview - CITYPULSE</title>
+  <script src="../js/components/theme.js"></script>
+  <link rel="icon" href="../assets/logo.jpeg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="hero"><h1>Welcome to CITYPULSE</h1><p>Explore NYC's taxi activity with insights from real trip data.</p><a class="main-link" href="trip-explorer.html">Explore trips</a><a href="data-insights.html">See insights</a></div>
+        <div class="card stats" id="stats">Loading...</div>
+        <div class="facts" id="facts"></div>
+        <div class="grid">
+          <section class="card span-8"><h2>Trips by day of week</h2><div id="weekday" class="chart">Loading...</div></section>
+          <section class="card span-4"><h2>Trip duration</h2><div id="durations" class="chart">Loading...</div></section>
+          <section class="card span-7"><h2>Busiest pickup areas</h2><div id="map" class="map"></div><p><a href="location-analysis.html">Explore NYC on the map →</a></p></section>
+          <section class="card span-5"><h2>Latest trips</h2><div id="recent">Loading...</div><p><a href="trip-explorer.html">View all →</a></p></section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <footer class="footer" id="footer"></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/sample-data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components/dom.js"></script>
+  <script src="../js/components/sidebar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/filters.js"></script>
+  <script src="../js/charts/settings.js"></script>
+  <script src="../js/charts/charts.js"></script>
+  <script src="../js/components/table.js"></script>
+  <script src="../js/map/map.js"></script>
+  <script src="../js/pages/overview.js"></script>
+</body>
+</html>

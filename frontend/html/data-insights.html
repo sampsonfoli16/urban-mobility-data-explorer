@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Insights - CITYPULSE</title>
+  <script src="../js/components/theme.js"></script>
+  <link rel="icon" href="../assets/logo.jpeg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <h1>Data Insights</h1>
+        <p class="muted">Key findings, calculated from the trips in the selected period.</p>
+        <section class="card insight"><div class="chart" id="chart1">Loading...</div><div><h2 id="title1"></h2><p id="text1"></p></div></section>
+        <section class="card insight"><div class="chart" id="chart2">Loading...</div><div><h2 id="title2"></h2><p id="text2"></p></div></section>
+        <section class="card insight"><div class="chart" id="chart3">Loading...</div><div><h2 id="title3"></h2><p id="text3"></p></div></section>
+      </main>
+    </div>
+  </div>
+  <footer class="footer" id="footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/sample-data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components/dom.js"></script>
+  <script src="../js/components/sidebar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/filters.js"></script>
+  <script src="../js/charts/settings.js"></script>
+  <script src="../js/charts/charts.js"></script>
+  <script src="../js/pages/data-insights.js"></script>
+</body>
+</html>

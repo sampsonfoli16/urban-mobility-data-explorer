@@ -1,0 +1,126 @@
+/* Cards, buttons, inputs, tables, tabs and charts */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+input, select, button { font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+button { cursor: pointer; }
+button.primary, button.active { background: var(--teal-dark); border-color: var(--teal-dark); color: #fff; font-weight: 600; }
+button:disabled { opacity: .4; cursor: default; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.filters input { width: 150px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { font-size: 12px; background: var(--soft); }
+th.sortable { cursor: pointer; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover, tr.selected { background: var(--tint); }
+.pager { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+.pager span { margin-left: auto; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.chart .gridline { stroke: var(--line); }
+.tooltip { position: fixed; pointer-events: none; background: var(--navy); color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 12px; z-index: 2000; display: none; white-space: nowrap; }
+.donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.donut-wrap svg { width: 150px; }
+.legend { list-style: none; padding: 0; margin: 0; line-height: 2; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; }
+.banner { background: var(--soft); border-left: 4px solid var(--coral); padding: 10px 14px; margin-bottom: 14px; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+
+input:focus, select:focus, button:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,181,174,.25); }
+button:not(:disabled):hover { transform: translateY(-1px); border-color: var(--teal); }
+button.primary { background: linear-gradient(135deg, #087f7a, #066661); border: 0; }
+.card { border-radius: 14px; transition: box-shadow .2s, transform .2s; animation: rise .35s ease both; }
+.grid > .card:hover { box-shadow: var(--lift); transform: translateY(-2px); }
+.card h2::before { content: ""; display: inline-block; width: 4px; height: 14px; margin-right: 8px; border-radius: 2px; background: var(--accent); vertical-align: -2px; }
+@keyframes rise { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* keep the street map readable at night */
+[data-theme="dark"] .leaflet-tile-pane { filter: brightness(.75) contrast(1.1) saturate(.75); }
+[data-theme="dark"] .leaflet-control-layers, [data-theme="dark"] .leaflet-bar a { background: var(--card); color: var(--text); }
+
+
+/* bars bounce up one after another; hovering makes one hop */
+.chart svg { overflow: visible; }
+.chart .bar { transform-box: fill-box; transform-origin: bottom; animation: grow .9s cubic-bezier(.34, 1.56, .64, 1) both; }
+.chart .bar:hover { animation: hop .5s ease; filter: brightness(1.15); }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes hop { 30% { transform: scaleY(1.06); } 60% { transform: scaleY(.97); } }
+
+/* lines draw from left to right, dots pop in behind, donut slices sweep round */
+.chart .line { stroke-dasharray: 1; animation: draw 1.4s ease-out both; }
+.chart .area { animation: appear 1s ease .6s both; }
+.chart .dot { transform-box: fill-box; transform-origin: center; animation: pop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+.chart .slice { animation: sweep 1.2s cubic-bezier(.34, 1.3, .64, 1) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes sweep { from { stroke-dasharray: 0 100; } }
+
+button.primary { background: linear-gradient(135deg, var(--solid), var(--solid-dark)); }
+[data-theme="warm"] img[src$="logo.svg"] { filter: sepia(1) saturate(2.4) hue-rotate(-15deg) brightness(.72); }
+[data-theme="warm"] .leaflet-tile-pane { filter: sepia(.45); }
+/* round logo cut from a photo */
+.brand img { aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid var(--accent); }
+.brand img { width: 72px; }
+.footer .brand img { width: 36px; }
+@media (max-width: 900px) { .sidebar .brand img { width: 34px; } }
+
+/* while loading: each box shows grey shapes in place of its words */
+.city-loader { display: none; }
+html.loading .city-loader { display: flex; align-items: flex-end; height: 120px; margin-bottom: 16px; padding: 14px 18px; border-radius: 14px; color: #fff; font-weight: 600; background: linear-gradient(rgba(5,27,43,.15), rgba(5,27,43,.75)), url("../assets/skyline.jpeg") 0 35% / 140% auto; animation: drive 6s ease-in-out infinite alternate; }
+@keyframes drive { to { background-position: 0 35%, 100% 45%; } }
+html.loading .content :is(.card:not(.stats), .fact, .stat, .hero, .filters) { position: relative; overflow: hidden; }
+html.loading .content :is(.card:not(.stats), .fact, .stat, .filters)::after { content: ""; position: absolute; inset: 0; z-index: 1200; border-radius: inherit; background:
+  linear-gradient(100deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%) 0 0 / 250% 100% no-repeat,
+  linear-gradient(var(--line), var(--line)) 16px 16px / 40% 14px no-repeat,
+  linear-gradient(var(--line), var(--line)) 16px 44px / 75% 10px no-repeat,
+  linear-gradient(var(--line), var(--line)) 16px 64px / 60% 10px no-repeat,
+  repeating-linear-gradient(90deg, var(--line) 0 22px, transparent 22px 36px) 16px bottom / calc(100% - 32px) 45% no-repeat,
+  var(--card); animation: shimmer 1.3s linear infinite; }
+html.loading .content .stat::after { background-size: 250% 100%, 55% 16px, 75% 10px, 0 0, 0 0, auto; }
+html.loading .content .stats { min-height: 80px; }
+@keyframes shimmer { from { background-position: 150% 0, 16px 16px, 16px 44px, 16px 64px, 16px bottom, 0 0; } to { background-position: -50% 0, 16px 16px, 16px 44px, 16px 64px, 16px bottom, 0 0; } }
+/* the banner keeps its photo, which zooms slowly, and hides its words */
+html.loading .hero > * { visibility: hidden; }
+/* smooth change from one page to the next */
+@view-transition { navigation: auto; }
+html.loading .content .grid > .card { min-height: 240px; }
+/* four grey boxes where the headline numbers will be */
+html.loading .content #stats { color: transparent; min-height: 82px; padding: 0; border: 0; box-shadow: none; background:
+  repeating-linear-gradient(90deg, var(--line) 0 calc(25% - 11px), transparent calc(25% - 11px) 25%); border-radius: 14px; animation: blink 1s ease-in-out infinite alternate; }
+html.loading .content #stats > * { visibility: hidden; }
+@keyframes blink { to { opacity: .45; } }
+
+/* heatmap colours for each mode, quiet (1) to busiest (5) */
+:root { --h1: #e3f5f3; --h2: #a8e0db; --h3: #4fbdb5; --h4: #087f7a; --h5: #08263a; }
+:root[data-theme="warm"] { --h1: #f7ead2; --h2: #e8c48e; --h3: #c58a4e; --h4: #8c552b; --h5: #3f2213; }
+.content .heat td.heat1, .heat-key .heat1 { background: var(--h1); }
+.content .heat td.heat2, .heat-key .heat2 { background: var(--h2); }
+.content .heat td.heat3, .heat-key .heat3 { background: var(--h3); }
+.content .heat td.heat4, .heat-key .heat4 { background: var(--h4); }
+.content .heat td.heat5, .heat-key .heat5 { background: var(--h5); }
+.heat td { border-radius: 4px; }
+.heat-key { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 14px 0 0; font-size: 12px; }
+.heat-key i { display: inline-block; width: 18px; height: 18px; margin-right: 7px; border-radius: 4px; vertical-align: -4px; }
+/* dark mode: the heatmap sits on a light panel and keeps the light colours, so darker is always busier */
+[data-theme="dark"] #heatmap { background: #fff; color: #0e2235; padding: 14px; border-radius: 10px; }
+[data-theme="dark"] #heatmap th { color: #0e2235; }
+
+/* table rows slide in one by one */
+.content tbody tr { animation: slide .35s ease both; }
+.content tbody tr:nth-child(2) { animation-delay: .04s; }
+.content tbody tr:nth-child(3) { animation-delay: .08s; }
+.content tbody tr:nth-child(4) { animation-delay: .12s; }
+.content tbody tr:nth-child(n+5) { animation-delay: .16s; }
+@keyframes slide { from { opacity: 0; translate: -12px 0; } }
+.sidebar nav a svg { transition: transform .2s; }
+.sidebar nav a:hover svg { transform: scale(1.25) rotate(-6deg); }
+/* in newer browsers: a progress line while scrolling, and cards that rise into view */
+@supports (animation-timeline: view()) {
+  body::before { content: ""; position: fixed; top: 0; left: 0; z-index: 2500; width: 100%; height: 3px; background: linear-gradient(90deg, var(--teal), var(--accent)); transform-origin: left; animation: progress linear; animation-timeline: scroll(); }
+  .grid > .card { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+}
+@keyframes progress { from { transform: scaleX(0); } }
+.date-filter { display: flex; align-items: center; gap: 8px; color: var(--muted); }

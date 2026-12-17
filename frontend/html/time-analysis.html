@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Analysis - CITYPULSE</title>
+  <script src="../js/components/theme.js"></script>
+  <link rel="icon" href="../assets/logo.jpeg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <h1>Time Analysis</h1>
+        <p class="muted">Discover when NYC's taxis are busiest.</p>
+        <div class="tabs" id="tabs"><button data-tab="hourly" class="active">Hourly Activity</button><button data-tab="days">Day of Week</button><button data-tab="heat">Heatmap</button></div>
+        <div data-panel="hourly">
+        <div class="grid">
+          <section class="card span-12"><h2>Taxi trips by hour</h2><div id="hours" class="chart">Loading...</div></section>
+          <section class="card span-8"><h2>Average speed by hour (km/h)</h2><div id="speed" class="chart">Loading...</div></section>
+          <section class="card span-4"><h2>Peak hours</h2><div class="highlight card" id="peak">Loading...</div></section>
+        </div>
+        </div>
+        <div data-panel="days" hidden>
+        <div class="grid">
+          <section class="card span-12"><h2>Trips by day</h2><div id="days" class="chart">Loading...</div></section>
+        </div>
+        </div>
+        <div data-panel="heat" hidden>
+        <div class="grid">
+          <section class="card span-12"><h2>Trips by day and hour</h2><div id="heatmap" class="chart">Loading...</div></section>
+        </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <footer class="footer" id="footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/sample-data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components/dom.js"></script>
+  <script src="../js/components/sidebar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/filters.js"></script>
+  <script src="../js/charts/settings.js"></script>
+  <script src="../js/charts/charts.js"></script>
+  <script src="../js/pages/time-analysis.js"></script>
+</body>
+</html>

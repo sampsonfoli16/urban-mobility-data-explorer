@@ -1,0 +1,90 @@
+/* Styles used by only one page */
+.hero { border-radius: 18px; padding: 36px 32px 42px; color: #fff; min-height: 280px; background: linear-gradient(90deg, rgba(5,27,43,.92) 30%, rgba(5,27,43,.55) 60%, rgba(5,27,43,.1)), url("../assets/skyline.jpeg") center 30% / cover no-repeat; box-shadow: var(--lift); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 16px; }
+.stat { text-align: center; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat strong { display: block; font-size: 28px; }
+.map { height: 320px; border-radius: 8px; background: #dfe8ee; }
+.map.tall { height: 560px; }
+.checks label { display: block; margin: 8px 0; }
+.highlight { background: var(--tint); text-align: center; }
+.highlight strong { display: block; font-size: 24px; margin: 8px 0; }
+.insight { display: grid; grid-template-columns: 3fr 2fr; gap: 22px; align-items: center; margin-top: 16px; }
+.insight h2 { font-size: 18px; }
+.heat { border-collapse: separate; border-spacing: 2px; }
+.heat td, .heat th { border: 0; padding: 0; height: 26px; min-width: 24px; text-align: center; background: none; font-size: 11px; }
+.heat th:first-child { text-align: right; padding-right: 8px; }
+.photo { width: 100%; border-radius: 8px; margin-top: 10px; }
+.ticks li { margin: 10px 0; }
+@media (max-width: 900px) { .insight { grid-template-columns: 1fr; } }
+.chart svg { max-height: 320px; }
+.checks + h2 { margin-top: 18px; }
+[data-panel="about"] td { white-space: normal; }
+
+.hero h1 { font-size: 34px; }
+.hero a { display: inline-block; margin: 8px 10px 0 0; padding: 9px 18px; border-radius: 22px; color: #fff; border: 1px solid rgba(255,255,255,.55); font-weight: 600; transition: background .2s, color .2s; }
+.hero a.main-link, .hero a:hover { background: var(--accent); border-color: var(--accent); color: #08263a; }
+.stats { gap: 14px; padding: 0; background: none; border: 0; box-shadow: none; }
+.stat { display: grid; grid-template-columns: 46px 1fr; column-gap: 12px; align-items: center; text-align: left; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.stat:last-child { border-right: 1px solid var(--line); }
+.stat b { grid-row: span 2; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--tint); font-size: 21px; }
+.stat strong { font-size: 25px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
+.fact { padding: 16px 18px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #0b4f66, #0c8c86); box-shadow: var(--shadow); }
+.fact:nth-child(2) { background: linear-gradient(135deg, #087f7a, #066661); }
+.fact:nth-child(3) { background: linear-gradient(135deg, #b8452c, #d9603f); }
+.fact strong { display: block; font-size: 22px; margin: 4px 0; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 23px; }
+  .hero { padding: 22px 18px 40px; background: linear-gradient(rgba(5,27,43,.78), rgba(5,27,43,.6)), url("../assets/skyline.jpeg") center / cover no-repeat; }
+  .hero h1 { font-size: 25px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat { grid-template-columns: 1fr; padding: 12px; }
+  .stat b { display: none; }
+  .stat strong { font-size: 20px; }
+  .filters > * { flex: 1 1 42%; }
+  .filters input { width: auto; min-width: 0; }
+  .map { height: 260px; }
+  .map.tall { height: 380px; }
+  .pager { flex-wrap: wrap; }
+  .pager span { width: 100%; margin: 0; }
+  .chart text { font-size: 20px; } /* the chart shrinks, so its labels need to be bigger */
+  .donut-wrap svg { width: 130px; }
+}
+
+.fact:nth-child(2) { background: linear-gradient(135deg, var(--solid), var(--solid-dark)); }
+[data-theme="warm"] .fact:nth-child(1) { background: linear-gradient(135deg, #5c361b, #96572a); }
+[data-theme="warm"] .hero { background: linear-gradient(90deg, rgba(58,34,18,.93) 30%, rgba(58,34,18,.55) 60%, rgba(58,34,18,.1)), url("../assets/skyline.jpeg") center 30% / cover no-repeat; }
+.stat strong { white-space: nowrap; font-size: clamp(18px, 1.9vw, 25px); }
+
+/* ---- extra movement ---- */
+/* the banner photo zooms slowly in and out */
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: inherit; animation: zoom 18s ease-in-out infinite alternate; }
+@keyframes zoom { to { transform: scale(1.12); } }
+/* banner words arrive one after another */
+.hero > * { animation: rise .6s ease both; }
+.hero > :nth-child(2) { animation-delay: .15s; }
+.hero > :nth-child(n+3) { animation-delay: .3s; }
+/* a light sweeps across the banner buttons and highlight cards on hover */
+.hero a, .fact { position: relative; overflow: hidden; }
+.hero a::after, .fact::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transition: left .5s; }
+.hero a:hover::after, .fact:hover::after { left: 130%; }
+.fact { animation: rise .5s ease both; transition: translate .2s, box-shadow .2s; }
+.fact:nth-child(2) { animation-delay: .1s; }
+.fact:nth-child(3) { animation-delay: .2s; }
+.fact:hover { translate: 0 -4px; box-shadow: var(--lift); }
+.stat { transition: translate .2s, box-shadow .2s; }
+.stat:hover { translate: 0 -4px; box-shadow: var(--lift); }
+.stat:hover b { animation: wiggle .5s ease; }
+@keyframes wiggle { 25% { rotate: -12deg; } 60% { rotate: 10deg; } }
+/* light mode: the same see-through shade as the other modes, only lighter */
+[data-theme="light"] .hero { background: linear-gradient(90deg, rgba(5,27,43,.68) 25%, rgba(5,27,43,.34) 55%, rgba(5,27,43,0)), url("../assets/skyline.jpeg") center 22% / cover no-repeat; }
+[data-theme="light"] .hero::before { filter: brightness(1.12); }
+[data-theme="light"] .hero > :is(h1, p) { text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+@media (max-width: 600px) {
+  [data-theme="light"] .hero { background: linear-gradient(rgba(5,27,43,.62), rgba(5,27,43,.4)), url("../assets/skyline.jpeg") center / cover no-repeat; }
+}
+/* compact figures in the map popup */
+.leaflet-popup-content table td { padding: 2px 12px 2px 0; border: 0; }

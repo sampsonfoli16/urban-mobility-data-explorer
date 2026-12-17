@@ -1,0 +1,11 @@
+# Raw and cleaned trip data (too large for GitHub)
+data/
+
+# SQLite database, rebuilt by backend/database/load_data.py
+*.db
+
+# Python cache
+__pycache__/
+
+# Python virtual environment
+.venv/

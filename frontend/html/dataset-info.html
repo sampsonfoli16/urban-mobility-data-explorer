@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataset Info - CITYPULSE</title>
+  <script src="../js/components/theme.js"></script>
+  <link rel="icon" href="../assets/logo.jpeg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <h1>Dataset Information</h1>
+        <p class="muted">Learn more about the data and our processing steps.</p>
+        <div class="tabs" id="tabs"><button data-tab="about" class="active">Overview</button><button data-tab="cleaning">Cleaning Process</button><button data-tab="features">Derived Features</button><button data-tab="stats">Statistics</button></div>
+        <div data-panel="about">
+        <div class="grid">
+          <section class="card span-6"><h2>About the dataset</h2><p>The NYC Taxi Trip dataset holds taxi journeys in New York City from January to June 2016: pickup and drop-off times and locations, passenger counts and trip durations. It has no fare, tip or payment fields.</p><img class="photo" src="../assets/taxi.jpeg" alt="Rows of yellow New York taxis"></section>
+          <section class="card span-6"><h2>Available fields</h2><div class="table-wrap"><table><tr><th>Field</th><th>Description</th></tr><tr><td>id</td><td>Trip identifier</td></tr><tr><td>vendor_id</td><td>Taxi data provider</td></tr><tr><td>pickup_datetime</td><td>Pickup date and time</td></tr><tr><td>dropoff_datetime</td><td>Drop-off date and time</td></tr><tr><td>passenger_count</td><td>Number of passengers</td></tr><tr><td>pickup / dropoff latitude, longitude</td><td>Start and end points</td></tr><tr><td>store_and_fwd_flag</td><td>Whether the record was held in the taxi before sending</td></tr><tr><td>trip_duration</td><td>Trip length in seconds</td></tr></table></div></section>
+        </div>
+        </div>
+        <div data-panel="cleaning" hidden>
+        <div class="grid">
+          <section class="card span-6"><h2>Rules</h2><ul class="ticks"><li>Duplicate trips removed</li><li>1 to 6 passengers</li><li>Pickup and drop-off inside New York City</li><li>Duration from 60 seconds to 3 hours</li><li>Distance of at least 0.1 km</li><li>Average speed from 1 to 100 km/h</li></ul></section>
+          <section class="card span-6"><h2>Rows removed, by reason</h2><div id="excluded">Loading...</div></section>
+          <section class="card span-12"><h2>Browse rejected trips</h2><select id="reason" aria-label="Reason"><option value="">All reasons</option></select><div id="rejected">Loading...</div><div class="pager"><button id="prev">‹ Previous</button><button id="next">Next ›</button><span id="count" class="muted"></span></div></section>
+        </div>
+        </div>
+        <div data-panel="features" hidden>
+        <div class="grid">
+          <section class="card span-12"><h2>Features we added</h2><ul class="ticks"><li><b>distance_km</b>: straight-line distance between pickup and drop-off</li><li><b>speed_kmh</b>: distance divided by duration</li><li><b>pickup_hour, day_of_week, time_of_day</b>: taken from the pickup time</li></ul></section>
+        </div>
+        </div>
+        <div data-panel="stats" hidden><div class="card stats" id="stats">Loading...</div></div>
+      </main>
+    </div>
+  </div>
+  <footer class="footer" id="footer"></footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/sample-data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components/dom.js"></script>
+  <script src="../js/components/sidebar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/table.js"></script>
+  <script src="../js/pages/dataset-info.js"></script>
+</body>
+</html>

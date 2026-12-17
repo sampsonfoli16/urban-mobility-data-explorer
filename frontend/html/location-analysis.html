@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Location Analysis - CITYPULSE</title>
+  <script src="../js/components/theme.js"></script>
+  <link rel="icon" href="../assets/logo.jpeg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <h1>Location Analysis</h1>
+        <p class="muted">Explore where taxi trips start and end across NYC. Areas are about 500 m squares. Click the map to zoom in and see that area's figures.</p>
+        <div class="grid">
+          <section class="card span-8"><h2>Map</h2><div id="map" class="map tall"></div></section>
+          <section class="card span-4"><h2>Map controls</h2><div class="checks"><label><input type="checkbox" id="pickups" checked> Pickups (teal)</label><label><input type="checkbox" id="dropoffs"> Drop-offs (coral)</label><label><input type="checkbox" id="clusters" checked> Clusters (orange rings)</label><label>Areas to show <select id="k"><option>10</option><option selected>30</option><option>100</option></select></label><button id="full">Full screen</button></div><h2>Top pickup areas</h2><div id="zones">Loading...</div></section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <footer class="footer" id="footer"></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/sample-data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components/dom.js"></script>
+  <script src="../js/components/sidebar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/filters.js"></script>
+  <script src="../js/components/table.js"></script>
+  <script src="../js/map/map.js"></script>
+  <script src="../js/pages/location-analysis.js"></script>
+</body>
+</html>

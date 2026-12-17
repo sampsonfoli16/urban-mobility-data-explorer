@@ -1,0 +1,79 @@
+/* Colours and text used everywhere */
+:root {
+  --navy: #08263a;
+  --navy-dark: #051b2b;
+  --teal: #0fb5ae;
+  --teal-dark: #087f7a;
+  --coral: #f2785c;
+  --page: #f1f5f8;
+  --card: #ffffff;
+  --text: #0e2235;
+  --muted: #5d6f80;
+  --line: #e1e8ee;
+  --field: #ffffff;
+  --side-bg: linear-gradient(#ffffff, #eef6f7);
+  --side-text: #0e2235;
+  --side-hover: rgba(15,181,174,.12);
+  --solid: #087f7a;
+  --solid-dark: #066661;
+  --heat: 8,127,122;
+  --soft: #f4f9fa;
+  --tint: #e2f6f4;
+  --chart: #0e9f99;
+  --band1: #a8e6e2; --band2: #2fb5ad; --band3: #0b6e86; --band4: #08263a;
+  --accent: #f6b91a;
+  --shadow: 0 2px 10px rgba(8,38,58,.06);
+  --lift: 0 10px 26px rgba(8,38,58,.13);
+}
+:root[data-theme="dark"] {
+  --page: #071520;
+  --card: #0f2233;
+  --text: #e6f0f6;
+  --muted: #95a9ba;
+  --line: #1f374c;
+  --field: #132a3f;
+  --side-bg: linear-gradient(#08263a, #051b2b);
+  --side-text: #e6f0f6;
+  --side-hover: rgba(255,255,255,.07);
+  --heat: 45,200,192;
+  --soft: #142c41;
+  --tint: #11403f;
+  --teal-dark: #0c8c86;
+  --chart: #1fb8b0;
+  --band1: #d4f4f2; --band2: #5fd0c9; --band3: #1f9bb0; --band4: #46719b;
+  --shadow: 0 2px 10px rgba(0,0,0,.35);
+  --lift: 0 10px 26px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Segoe UI", Arial, sans-serif; background: var(--page); color: var(--text); font-size: 14px; }
+h1 { margin: 0 0 4px; font-size: 28px; }
+h2 { margin: 0 0 12px; font-size: 15px; }
+p { line-height: 1.5; }
+a { color: var(--chart); text-decoration: none; }
+.muted { color: var(--muted); }
+
+/* warm mode: cream and brown */
+:root[data-theme="warm"] {
+  --page: #f6eedf;
+  --card: #fffaf0;
+  --text: #3b2718;
+  --muted: #806752;
+  --line: #e6d5bb;
+  --field: #fffdf7;
+  --soft: #f5ead7;
+  --tint: #efdfc3;
+  --teal: #a86b38;
+  --teal-dark: #7a4a26;
+  --chart: #96572a;
+  --band1: #e8cda6; --band2: #c58f57; --band3: #8c552b; --band4: #44281a;
+  --accent: #d99a2b;
+  --side-bg: linear-gradient(#f0e2c8, #e6d2ae);
+  --side-text: #3b2718;
+  --side-hover: rgba(122,74,38,.12);
+  --solid: #7a4a26;
+  --solid-dark: #5c361b;
+  --heat: 122,74,38;
+  --shadow: 0 2px 10px rgba(74,44,23,.09);
+  --lift: 0 10px 26px rgba(74,44,23,.18);
+}
